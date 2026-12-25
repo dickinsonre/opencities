@@ -52,8 +52,10 @@
   "qualifies": "Shymkent has about 1,112,739 people.",
   "osm": "relation/3389772",
   "wikidata": "Q485496",
-  "style": "city",
-  "maintainers": [],
+  "style": "shymkent",
+  "maintainers": [
+    "dickinsonre"
+  ],
   "photos": null,
   "counts": {
     "mapped": 82472,
@@ -81,6 +83,29 @@
       "license": "Various open licenses",
       "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
       "used": "Ground heights"
+    },
+    {
+      "name": "dickinsonre",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/dickinsonre/opencities",
+      "used": "Shape of Independence Monument"
     }
-  ]
+  ],
+  "view": {
+    "at": [
+      42.309,
+      69.6
+    ],
+    "facing": 20,
+    "distance": 420,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      42.30935,
+      69.59985
+    ],
+    "facing": 45,
+    "rise": -0.15
+  }
 }
