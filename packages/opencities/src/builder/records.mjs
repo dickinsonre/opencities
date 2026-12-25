@@ -78,6 +78,8 @@ export const CITIES = [
   },
   // Milford Sound, in New Zealand's Fiordland. The laser scan covers the village and the valleys to the east.
   { box: MILFORD, ground: milfordGround, groundSource: COUNTRY, whole: true, roofs: milfordRoofs, source: SCAN },
+  // Almaty, at the foot of the Trans-Ili Alatau. The mountains begin inside the map and rise past its southern edge.
+  { box: [43.1, 76.7, 43.4, 77.2], mountains: true },
   // Singapore shares no bare ground heights or building heights that fit this project's license, so tall buildings are taken out of the world's.
   { box: [1.15, 103.59, 1.48, 104.1], bare: true },
 ];

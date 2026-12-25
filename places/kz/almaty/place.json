@@ -52,8 +52,10 @@
   "qualifies": "Almaty has about 1,475,400 people.",
   "osm": "relation/2465058",
   "wikidata": "Q35493",
-  "style": "city",
-  "maintainers": [],
+  "style": "almaty",
+  "maintainers": [
+    "dickinsonre"
+  ],
   "photos": null,
   "counts": {
     "mapped": 56297,
@@ -62,11 +64,11 @@
     "floors": 5652,
     "guessed": 19879,
     "sections": 3122,
-    "bridges": 251,
-    "trees": 52882,
+    "bridges": 252,
+    "trees": 52877,
     "mappedTrees": 2521
   },
-  "relief": 596,
+  "relief": 595,
   "built": "2026-12-25",
   "added": "2026-12-25",
   "sources": [
@@ -82,5 +84,22 @@
       "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
       "used": "Ground heights"
     }
-  ]
+  ],
+  "view": {
+    "at": [
+      43.2584,
+      76.9531
+    ],
+    "facing": 176,
+    "distance": 330,
+    "rise": 0.13
+  },
+  "walk": {
+    "at": [
+      43.2597,
+      76.9529
+    ],
+    "facing": 168,
+    "rise": -0.1
+  }
 }
