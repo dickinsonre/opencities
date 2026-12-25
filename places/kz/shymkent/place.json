@@ -1,0 +1,86 @@
+{
+  "id": "kz/shymkent",
+  "name": "Shymkent",
+  "region": null,
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "希姆肯特",
+      "region": null
+    },
+    "es": {
+      "name": "Shymkent",
+      "region": null
+    },
+    "fr": {
+      "name": "Chimkent",
+      "region": null
+    },
+    "ja": {
+      "name": "シムケント",
+      "region": null
+    },
+    "de": {
+      "name": "Schymkent",
+      "region": null
+    },
+    "pt": {
+      "name": "Shymkent",
+      "region": null
+    },
+    "it": {
+      "name": "Şımkent",
+      "region": null
+    },
+    "ko": {
+      "name": "심켄트",
+      "region": null
+    },
+    "hi": {
+      "name": "शिमकंद",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    42.317,
+    69.596
+  ],
+  "reach": 6000,
+  "population": 1112739,
+  "populationSource": "https://www.openstreetmap.org/relation/3389772",
+  "qualifies": "Shymkent has about 1,112,739 people.",
+  "osm": "relation/3389772",
+  "wikidata": "Q485496",
+  "style": "city",
+  "maintainers": [],
+  "photos": null,
+  "counts": {
+    "mapped": 82472,
+    "drawn": 26000,
+    "recorded": 27,
+    "floors": 2125,
+    "guessed": 23848,
+    "sections": 49,
+    "bridges": 147,
+    "trees": 8726,
+    "mappedTrees": 583
+  },
+  "relief": 143,
+  "built": "2026-12-25",
+  "added": "2026-12-25",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}
