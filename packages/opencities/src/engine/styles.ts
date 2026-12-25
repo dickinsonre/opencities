@@ -3,6 +3,8 @@ import type { Look } from "./shaders.ts";
 /** Typical building materials for each kind of place. The map doesn't say what every real building is made of. Add one here if none fits your city. */
 export const STYLES: Record<string, Look> = {
   city: { walls: ["#b9b2a4", "#a4694f", "#cdc3b1", "#97989a", "#d6cdbd", "#8f7a68"], roofs: ["#a6a5a2", "#8a8987", "#c9c6c0"], ground: "#a19e96", road: "#66666a", green: "#647b4c" },
+  // Cream and ochre plaster, pale Soviet panels and some blue glass, with slate-gray and rust metal roofs under many trees.
+  almaty: { walls: ["#ddd2b8", "#cfc6b4", "#e5dfd2", "#cbb088", "#b9b8b0", "#c79f7a", "#96a9b0"], roofs: ["#a09e98", "#868785", "#bdbab2"], ground: "#a39f8c", road: "#646669", green: "#5c7a47", tiles: ["#85503f", "#66757c", "#70747a", "#97624c"], glass: 0.3 },
   vancouver: { walls: ["#9aaeb5", "#d8d2c7", "#94afab", "#b8c6c7", "#b4866f", "#d3dad7"], roofs: ["#97a3a6", "#828e94", "#b9c1bf"], ground: "#a29f96", road: "#62676e", green: "#537a50", tiles: ["#696e73", "#586165", "#875d51"] },
   newengland: { walls: ["#e9e5dc", "#a2553f", "#f0ede6", "#8e5344", "#d5cbb8", "#b7b9b5"], roofs: ["#6b6d70", "#84807a", "#54585c"], ground: "#98a07f", road: "#67676b", green: "#66804b", wild: "#6c7d58", tiles: ["#5d6166", "#6f6a65", "#4f5459", "#7a5a4c"] },
   // Red brick, brownstone and granite, with dark slate and tar roofs.
@@ -21,8 +23,6 @@ export const STYLES: Record<string, Look> = {
   "hong-kong": { walls: ["#d9d2c5", "#c9b9a6", "#bfc4c3", "#e2ddd2", "#c4a898", "#a9b3b6"], roofs: ["#a3a29c", "#8b8d8a", "#bbb8af"], ground: "#a09d95", road: "#5e6064", green: "#4c6e40", wild: "#4c6b41", glass: 0.45 },
   // Pale painted concrete, white and pastel plaster and blue-gray glass, with clay tiles on shophouses and deep green trees.
   singapore: { walls: ["#e4dfd3", "#cfd3d2", "#d9c9ae", "#ece8de", "#c4b5a3", "#a9b6bb"], roofs: ["#b3b0a8", "#94979a", "#cbc7bd"], ground: "#a6a297", road: "#606266", green: "#4f7a3f", tiles: ["#a5634a", "#b0705a", "#8f5a47", "#96705c"], glass: 0.5 },
-  // Cream and ochre plaster, pale Soviet panels and some blue glass, with slate-gray and rust metal roofs under many trees.
-  almaty: { walls: ["#ddd2b8", "#cfc6b4", "#e5dfd2", "#cbb088", "#b9b8b0", "#c79f7a", "#96a9b0"], roofs: ["#a09e98", "#868785", "#bdbab2"], ground: "#a39f8c", road: "#646669", green: "#5c7a47", tiles: ["#85503f", "#66757c", "#70747a", "#97624c"], glass: 0.3 },
   washington: { walls: ["#8e5344", "#a56c57", "#cdc3b1", "#b6aca0", "#a5a29c", "#7b8d98"], roofs: ["#bbb9b4", "#908e8b", "#d3d1cc"], ground: "#a5a198", road: "#66666a", green: "#637a48" },
   "san-francisco": { walls: ["#e4dccf", "#d6c6ad", "#c7cdcc", "#d3b7a1", "#b5a491", "#ece6dc"], roofs: ["#aaa59d", "#8d8984", "#cbc6be"], ground: "#a19d96", road: "#67676b", green: "#647b4c" },
   // Gray-blue glass, pale concrete and old red brick, under dark firs.
