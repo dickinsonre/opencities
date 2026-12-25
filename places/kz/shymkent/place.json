@@ -121,11 +121,46 @@
     "rise": -0.15
   },
   "landmarks": [
-    {"id":"w166874818","name":"Independence Monument","wikidata":"Q16677771","names":{"ru":"Монумент Независимости"}},
-    {"id":"w113102218","name":"Sheikh Khalifa Mosque","names":{"ru":"Мечеть имени шейха Халифы бен Заида ан-Нахайяна"}},
-    {"id":"w117055781","name":"Museum of Victims of Political Repression","names":{"ru":"Музей жертв политических репрессий"}},
-    {"id":"w166874769","name":"Opera and Ballet Theatre","names":{"de":"Opernhaus Schimkent","ru":"Областной театр оперы и балета"},"wikidata":"Q42531120"},
-    {"id":"r19300127","name":"Russian Drama Theatre","names":{"ru":"Русский драматический театр"},"wikidata":"Q12558041"}
+    {
+      "id": "w166874818",
+      "name": "Independence Monument",
+      "wikidata": "Q16677771",
+      "names": {
+        "ru": "Монумент Независимости"
+      }
+    },
+    {
+      "id": "w113102218",
+      "name": "Sheikh Khalifa Mosque",
+      "names": {
+        "ru": "Мечеть имени шейха Халифы бен Заида ан-Нахайяна"
+      },
+      "wikidata": "Q117303547"
+    },
+    {
+      "id": "w117055781",
+      "name": "Museum of Victims of Political Repression",
+      "names": {
+        "ru": "Музей жертв политических репрессий"
+      }
+    },
+    {
+      "id": "w166874769",
+      "name": "Opera and Ballet Theatre",
+      "names": {
+        "de": "Opernhaus Schimkent",
+        "ru": "Областной театр оперы и балета"
+      },
+      "wikidata": "Q42531120"
+    },
+    {
+      "id": "r19300127",
+      "name": "Russian Drama Theatre",
+      "names": {
+        "ru": "Русский драматический театр"
+      },
+      "wikidata": "Q12558041"
+    }
   ],
   "sources": [
     {
