@@ -39,6 +39,38 @@
     "hi": {
       "name": "शिमकंद",
       "region": null
+    },
+    "pl": {
+      "name": "Szymkent",
+      "region": null
+    },
+    "ru": {
+      "name": "Шымкент",
+      "region": null
+    },
+    "he": {
+      "name": "שימקנט",
+      "region": null
+    },
+    "fi": {
+      "name": "Šymkent",
+      "region": null
+    },
+    "ar": {
+      "name": "شيمكنت",
+      "region": null
+    },
+    "id": {
+      "name": "Shymkent",
+      "region": null
+    },
+    "tr": {
+      "name": "Çimkent",
+      "region": null
+    },
+    "vi": {
+      "name": "Shymkent",
+      "region": null
     }
   },
   "kind": "city",
@@ -71,6 +103,61 @@
   "relief": 143,
   "built": "2026-12-25",
   "added": "2026-12-25",
+  "view": {
+    "at": [
+      42.309,
+      69.6
+    ],
+    "facing": 20,
+    "distance": 420,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      42.30935,
+      69.59985
+    ],
+    "facing": 45,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {
+      "id": "w166874818",
+      "name": "Independence Monument",
+      "wikidata": "Q16677771",
+      "names": {
+        "ru": "Монумент Независимости"
+      }
+    },
+    {
+      "id": "w113102218",
+      "name": "Sheikh Khalifa Mosque",
+      "names": {
+        "ru": "Мечеть имени шейха Халифы бен Заида ан-Нахайяна"
+      }
+    },
+    {
+      "id": "w117055781",
+      "name": "Museum of Victims of Political Repression",
+      "names": {
+        "ru": "Музей жертв политических репрессий"
+      }
+    },
+    {
+      "id": "w166874769",
+      "name": "Opera and Ballet Theatre",
+      "names": {
+        "ru": "Областной театр оперы и балета"
+      }
+    },
+    {
+      "id": "r19300127",
+      "name": "Russian Drama Theatre",
+      "names": {
+        "ru": "Русский драматический театр"
+      }
+    }
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
@@ -90,22 +177,5 @@
       "url": "https://github.com/dickinsonre/opencities",
       "used": "Shape of Independence Monument"
     }
-  ],
-  "view": {
-    "at": [
-      42.309,
-      69.6
-    ],
-    "facing": 20,
-    "distance": 420,
-    "rise": 0.3
-  },
-  "walk": {
-    "at": [
-      42.30935,
-      69.59985
-    ],
-    "facing": 45,
-    "rise": -0.15
-  }
+  ]
 }
