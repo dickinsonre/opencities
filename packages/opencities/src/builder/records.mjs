@@ -5,6 +5,7 @@ import { boxOf, inside, METERS, middle } from "./geo.mjs";
 import { GEDTM, townGround } from "./gedtm.mjs";
 import { COUNTRY, MILFORD, milfordGround, milfordRoofs, SCAN } from "./newzealand.mjs";
 import { getJson } from "./net.mjs";
+import { overturePieces } from "./overture.mjs";
 import { plateau, plateauGround } from "./plateau.mjs";
 import { rioGround, rioPieces, setbacks, unmapped } from "./rio.mjs";
 
@@ -45,6 +46,10 @@ export const CITIES = [
     box: [22.15, 113.98, 22.4, 114.32], ground: townGround, groundSource: GEDTM,
   },
   {
+    // Mumbai's island city. The usual heights flatten Malabar Hill and hold the tops of buildings elsewhere. `hilly`: so much of the map is sea that its hills, up to 55 m, would count as flat.
+    box: [18.88, 72.76, 19.32, 73.0], ground: townGround, groundSource: GEDTM, hilly: true,
+  },
+  {
     box: [48.81, 2.22, 48.91, 2.47],
     trees: {
       source: { name: "Ville de Paris, Les arbres", license: "ODbL-1.0", url: "https://opendata.paris.fr/explore/dataset/les-arbres/", used: "Positions and heights of trees" },
@@ -78,96 +83,9 @@ export const CITIES = [
   },
   // Milford Sound, in New Zealand's Fiordland. The laser scan covers the village and the valleys to the east.
   { box: MILFORD, ground: milfordGround, groundSource: COUNTRY, whole: true, roofs: milfordRoofs, source: SCAN },
-  // Almaty, at the foot of the Trans-Ili Alatau. The mountains begin inside the map and rise past its southern edge.
-  { box: [43.1, 76.7, 43.4, 77.2], mountains: true },
-  // Singapore shares no bare ground heights or building heights that fit this project's license, so tall buildings are taken out of the world's.
-  { box: [1.15, 103.59, 1.48, 104.1], bare: true },
-];
-const cityAt = ([lat, lon]) => CITIES.find(({ box: [s, w, n, e] }) => lat > s && lat < n && lon > w && lon < e);
-
-/** The city's own list of trees inside a box, or null if it doesn't publish one we know of. */
-export async function cityTrees(center, box) {
-  const trees = cityAt(center)?.trees;
-  return trees ? { list: await trees.read(box), source: trees.source } : null;
-}
-
-/** Whether mountains stand inside this city, so it needs finer ground and the country around it. */
-export const hasMountains = (center) => Boolean(cityAt(center)?.mountains);
-
-/** The bare ground's height, where a city publishes it. Satellite heights include the tops of tall buildings, which look like hills. */
-export async function cityGround(center, box, say, ways) { return (await cityAt(center)?.ground?.(box, say, ways)) ?? null; }
-
-/** Whom to credit for the bare ground, where that isn't already the source of the building heights. */
-export const groundCredit = (center) => cityAt(center)?.groundSource ?? null;
-/** Whether that ground covers the whole map, so the world's heights are used only beyond it. */
-export const wholeGround = (center) => Boolean(cityAt(center)?.whole);
-/** Whether tall buildings must be taken out of the world's ground heights here. */
-export const needsBare = (center) => Boolean(cityAt(center)?.bare);
-
-const lineOf = (b) => (b.geometry ?? b.members?.filter((m) => m.role === "outer").flatMap((m) => m.geometry ?? []) ?? []).filter(Boolean).map((q) => [q.lon, q.lat]);
-
-const sizeOf = (r) => { const [x0, y0] = r[0]; return Math.abs(r.reduce((s, [x, y], i) => { const [a, b] = r[(i + 1) % r.length]; return s + (x - x0) * (b - y0) - (a - x0) * (y - y0); }, 0)); };
-
-/** Looks up heights by where a building stands: the middle height over the ground it covers, when at least half of it is known. A shop at the foot of a tower can lie inside the tower's own outline, so a tall outline counts only for a building that fills a good part of it. */
-export function heightsFrom(outlines) {
-  const CELL = 0.0005, grid = new Map(), cells = ([a, b, c, d], on) => { for (let i = Math.floor(a / CELL); i <= Math.floor(c / CELL); i++) for (let j = Math.floor(b / CELL); j <= Math.floor(d / CELL); j++) on(i * 1e6 + j); };
-  for (const o of outlines) { const q = { ...o, box: boxOf(o.ring), size: sizeOf(o.ring) }; cells(q.box, (k) => (grid.get(k) ?? grid.set(k, []).get(k)).push(q)); }
-  return (line) => {
-    const box = boxOf(line), size = sizeOf(line), near = new Set(), found = [];
-    cells(box, (k) => { for (const q of grid.get(k) ?? []) if (q.box[0] <= box[2] && q.box[2] >= box[0] && q.box[1] <= box[3] && q.box[3] >= box[1] && (q.m < 25 || size > q.size * 0.35)) near.add(q); });
-    if (!near.size) return null;
-    let all = 0;
-    for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) {
-      const p = [box[0] + ((i + 0.5) / 6) * (box[2] - box[0]), box[1] + ((j + 0.5) / 6) * (box[3] - box[1])];
-      if (!inside(p, line)) continue;
-      all++;
-      let m = 0;
-      for (const q of near) if (q.m > m && p[0] >= q.box[0] && p[0] <= q.box[2] && p[1] >= q.box[1] && p[1] <= q.box[3] && inside(p, q.ring)) m = q.m;
-      if (m) found.push(m);
-    }
-    return all && found.length >= all / 2 ? found.sort((a, b) => a - b)[found.length >> 1] : null;
-  };
-}
-
-/** Cities often record a mall and the tower beside it as one building. A wide building with few floors can't be that tall, so its floors are the better guide. */
-export function towers(tags, line, m) {
-  const floors = parseFloat(tags?.["building:levels"]), wide = sizeOf(line) / 2 * METERS ** 2 * Math.cos((line[0][1] * Math.PI) / 180);
-  return floors > 0 && wide > 3000 && m > floors * 8 + 40;
-}
-
-/** Adds the city's height to buildings without one. Returns the city's credit line, or null if nothing was added. */
-export async function addRecords(buildings, center, box, country, say) {
-  if (country === "fr") return addFrance(buildings, center, box);
-  const city = cityAt(center);
-  if (!city) return null;
-  // Heights measured inside each outline on the map.
-  if (city.roofs) return { added: await city.roofs(buildings, box), source: city.source };
-  if (city.outlines) {
-    const pieces = await city.outlines(box, say), heightAt = heightsFrom(pieces), differ = [];
-    let added = 0;
-    for (const b of buildings) {
-      const line = lineOf(b), m = line.length > 3 ? heightAt(line) : null, said = parseFloat(b.tags?.height);
-      if (!m || towers(b.tags, line, m)) continue;
-      if (!(said > 0)) { b.tags.height = m.toFixed(1); added++; } else if (Math.abs(said - m) > Math.max(15, m * 0.3)) differ.push([Math.abs(said - m), `${b.type[0]}${b.id} ${b.tags["name:en"] ?? b.tags.name ?? ""} (map ${said} m, city ${m} m)`]);
-    }
-    const extra = { sections: city.sections?.(pieces) ?? [], houses: city.houses?.(pieces, buildings.map(lineOf).filter((l) => l.length > 3)) ?? [] };
-    return added ? { added, source: city.source, ...extra, differ: differ.sort((a, b) => b[0] - a[0]).map(([, d]) => d) } : null;
-  }
-  if (!city.read) return null;
-  // Numbers ending in 000000 stand for "not known" and are shared by many buildings.
-  const missing = buildings.filter((b) => !b.tags?.height && /^\d{7}$/.test(b.tags?.[city.tag] ?? "") && !/000000$/.test(b.tags[city.tag]));
-  const found = await city.read([...new Set(missing.map((b) => b.tags[city.tag]))].sort());
-  let added = 0;
-  for (const b of missing) { const m = found.get(b.tags[city.tag]); if (m) { b.tags.height = m.toFixed(1); added++; } }
-  // A stadium's height on the map is often its field or its lowest stand.
-  const low = (b) => b.tags?.building === "stadium" && !(parseFloat(b.tags.height) >= 16);
-  const unknown = buildings.filter((b) => (!b.tags?.height && !b.tags?.["building:levels"]) || low(b)), large = city.large ? await city.large(box) : [];
-  for (const b of unknown) {
-    const line = lineOf(b);
-    if (line.length < 4) continue;
-    const c = middle(line), [x0, y0, x1, y1] = boxOf(line), size = (x1 - x0) * (y1 - y0);
-    const same = large.find(({ ring, box: [a, d, f, g] }) => { const other = (f - a) * (g - d); return c[0] >= a && c[0] <= f && c[1] >= d && c[1] <= g && size > other * 0.6 && size < other * 1.6 && inside(c, ring); });
-    if (same) { b.tags.height = same.m.toFixed(1); added++; }
-  }
-  return added ? { added, source: city.source } : null;
-}
+  // Bariloche stands on a lake in the Andes, with Cerro Otto inside its map. The world's heights are fine there, because it has few tall buildings.
+  // The map lacks most houses uphill, so Overture's outlines fill them in. They have no heights, so each gets the usual one for its size.
+  {
+    box: [-41.35, -71.85, -40.95, -71.1], outlines: overturePieces, houses: unmapped, mountains: true,
+    source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings", license: "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
+  },
