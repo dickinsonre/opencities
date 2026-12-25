@@ -95,8 +95,8 @@ async function create(query) {
   const { hills, relief, survey } = await hillsFor(center, halfOf(reach), stepFor(halfOf(reach), mountains ? 20 : 32), { survey: park && place.code === "us", say, known, peaks, tall: needsBare(center) ? tallSpots([...map.buildings, ...map.parts]) : null, lakes: needsBare(center) ? wideWater(map.ground, center) : [] });
   // Mountains don't stop at the map's edge, so the country around a park, or a city like Rio de Janeiro, is drawn too.
   const beyond = mountains && hills && relief > 250 ? await beyondFor(center, hills).catch((e) => (say(`The country beyond the map couldn't be read: ${e.message}`), null)) : null;
-  // No photo reaches past the city that took it.
-  if (beyond && endsAtBorder(aerial)) beyond.bare = true;
+  // No photo reaches past the city that took it, and some countries have no open photos at all.
+  if (beyond && (!aerial || endsAtBorder(aerial))) beyond.bare = true;
   const photo = { country: place.code, year: values["photo-year"] ?? old?.photoYear, at: spots };
   const canopy = aerial?.leaves ? await canopyFor(center, halfOf(reach), parksIn(map, center), photo).catch((e) => (say(`Treetops couldn't be read from the aerial photo: ${e.message}`), null)) : null;
   // Without the counts, every peak and fall that Wikidata has is taken as equally known.
