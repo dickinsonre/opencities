@@ -121,82 +121,11 @@
     "rise": -0.1
   },
   "landmarks": [
-    {
-      "id": "w50648292",
-      "name": "Ascension Cathedral",
-      "wikidata": "Q1078589",
-      "names": {
-        "zh": "升天大教堂",
-        "es": "Catedral de la Ascensión",
-        "fr": "Cathédrale Zenkov",
-        "ja": "昇天大聖堂",
-        "de": "Christi-Himmelfahrt-Kathedrale",
-        "it": "Cattedrale dell'Ascensione",
-        "pl": "Sobór Wniebowstąpienia Pańskiego w Ałmaty",
-        "ru": "Вознесенский собор",
-        "id": "Katedral Kenaikan, Almaty",
-        "tr": "Göğe Yükseliş Katedrali"
-      }
-    },
-    {
-      "id": "w539144120",
-      "name": "Kok Tobe TV Tower",
-      "wikidata": "Q960515",
-      "names": {
-        "zh": "阿拉木图塔",
-        "es": "Torre de Almatý",
-        "fr": "Tour de télévision d'Almaty",
-        "ja": "アルマアタタワー",
-        "de": "Fernsehturm Almaty",
-        "pt": "Almaty Tower",
-        "hi": "अलमाती टावर",
-        "pl": "Wieża telewizyjna w Ałmaty",
-        "ru": "Алматинская телебашня",
-        "id": "Menara Alma-Ata",
-        "tr": "Almatı Televizyon Kulesi"
-      }
-    },
-    {
-      "id": "r19439823",
-      "name": "Hotel Kazakhstan",
-      "wikidata": "Q707379",
-      "names": {
-        "es": "Hotel Kazajistán",
-        "fr": "Hôtel Kazakhstan",
-        "ja": "ホテル・カザフスタン",
-        "de": "Hotel Kasachstan",
-        "pl": "Hotel „Kazachstan”",
-        "ru": "Гостиница «Казахстан»",
-        "ar": "فندق كازاخستان"
-      }
-    },
-    {
-      "id": "w1458254422",
-      "name": "Central Mosque",
-      "wikidata": "Q190682",
-      "names": {
-        "zh": "中央清真寺",
-        "fr": "Mosquée centrale d'Almaty",
-        "de": "Zentralmoschee Almaty",
-        "ru": "Центральная мечеть Алматы",
-        "ar": "المسجد المركزي بألماتي",
-        "id": "Masjid Pusat Almaty"
-      }
-    },
-    {
-      "id": "r6609239",
-      "name": "Abai Opera House",
-      "wikidata": "Q304839",
-      "names": {
-        "zh": "阿拜歌剧院",
-        "es": "Ópera de Abay",
-        "fr": "Opéra Abaï",
-        "de": "Abai Opernhaus",
-        "pl": "Kazachski Narodowy Teatr Opery i Baletu im. Abaja",
-        "ru": "Казахский государственный академический театр оперы и балета имени Абая",
-        "tr": "Abay Operası"
-      }
-    }
+    {"id":"w50648292","name":"Ascension Cathedral","wikidata":"Q1078589","names":{"zh":"升天大教堂","es":"Catedral de la Ascensión","fr":"Cathédrale Zenkov","ja":"昇天大聖堂","de":"Christi-Himmelfahrt-Kathedrale","it":"Cattedrale dell'Ascensione","pl":"Sobór Wniebowstąpienia Pańskiego w Ałmaty","ru":"Вознесенский собор","id":"Katedral Kenaikan, Almaty","tr":"Göğe Yükseliş Katedrali"}},
+    {"id":"w539144120","name":"Kok Tobe TV Tower","wikidata":"Q960515","names":{"zh":"阿拉木图塔","es":"Torre de Almatý","fr":"Tour de télévision d'Almaty","ja":"アルマアタタワー","de":"Fernsehturm Almaty","pt":"Almaty Tower","hi":"अलमाती टावर","pl":"Wieża telewizyjna w Ałmaty","ru":"Алматинская телебашня","id":"Menara Alma-Ata","tr":"Almatı Televizyon Kulesi"}},
+    {"id":"r19439823","name":"Hotel Kazakhstan","wikidata":"Q707379","names":{"es":"Hotel Kazajistán","fr":"Hôtel Kazakhstan","ja":"ホテル・カザフスタン","de":"Hotel Kasachstan","pl":"Hotel „Kazachstan”","ru":"Гостиница «Казахстан»","ar":"فندق كازاخستان"}},
+    {"id":"w1458254422","name":"Central Mosque","wikidata":"Q190682","names":{"zh":"中央清真寺","fr":"Mosquée centrale d'Almaty","de":"Zentralmoschee Almaty","ru":"Центральная мечеть Алматы","ar":"المسجد المركزي بألماتي","id":"Masjid Pusat Almaty"}},
+    {"id":"r6609239","name":"Abai Opera House","wikidata":"Q304839","names":{"zh":"阿拜歌剧院","es":"Ópera de Abay","fr":"Opéra Abaï","de":"Abai Opernhaus","pl":"Kazachski Narodowy Teatr Opery i Baletu im. Abaja","ru":"Казахский государственный академический театр оперы и балета имени Абая","tr":"Abay Operası"}}
   ],
   "sources": [
     {
